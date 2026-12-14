@@ -196,6 +196,11 @@ button[data-testid="outfit-royal"] { background: #6d5bd0; }
 .auth-screen { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: linear-gradient(180deg, #1d4e72, #d7efe2); }
 .auth-card { width: min(460px, 100%); padding: 28px; }
 .auth-card .brand { color: var(--ink); margin-bottom: 12px; }
+.ghost-btn {
+  width: 100%; margin-top: 8px; border: 1px solid var(--line); background: white;
+  border-radius: 999px; padding: 12px 16px; cursor: pointer; font-weight: 650;
+}
+.demo-entry { margin-top: 8px; text-align: center; }
 
 .dash { min-height: 100vh; display: grid; grid-template-columns: 230px 1fr; background: #f3f5fb; color: var(--ink); }
 .dash-side { background: #241f3d; color: #f6f1e7; padding: 18px 14px; display: flex; flex-direction: column; gap: 16px; }

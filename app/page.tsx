@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/header";
 import { WorldMap } from "@/components/world-map";
 import { SEGMENTS } from "@/lib/curriculum";
 import { getHomeContext } from "@/lib/auth";
+import { isDemoMode } from "@/lib/env";
 
 export default async function HomePage() {
   const { student } = await getHomeContext();
@@ -35,7 +36,10 @@ export default async function HomePage() {
           <Link href={href} className="start-btn" data-testid="start-button">
             {student ? "Continue" : "Start"} <span className="pa" lang="pa">ਸ਼ੁਰੂ</span>
           </Link>
-          <p className="fine">Free for your class. No email needed.</p>
+          <p className="fine">
+            Free for your class. No email needed.
+            {isDemoMode() ? " Preview code: TEST." : ""}
+          </p>
         </div>
       </main>
     </div>

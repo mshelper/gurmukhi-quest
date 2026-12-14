@@ -10,6 +10,7 @@ import { applyActivity } from "../lib/progress";
 import { buildQuestions } from "../lib/questions";
 import { passesCheck, starsForPercent } from "../lib/score";
 import { nextStreak } from "../lib/streak";
+import { ensureDemoClass } from "../lib/demo-class";
 import { createMemoryStore } from "../lib/store/memory";
 
 function student(over: Partial<Student> = {}): Student {
@@ -236,6 +237,23 @@ describe("ownership", () => {
     await store.addHit("code-ip", "k", 1_000);
     assert.equal(await store.countRecent("code-ip", "k", 0), 2);
     assert.equal(await store.countRecent("code-ip", "other", 0), 0);
+  });
+});
+
+describe("demo class TEST", () => {
+  it("seeds sample readers in demo mode and stays off for a database store", async () => {
+    const db = emptyDb();
+    const store = createMemoryStore(db, () => {});
+    const first = await ensureDemoClass(store);
+    const second = await ensureDemoClass(store);
+    assert.equal(first?.code, "TEST");
+    assert.equal(second?.id, first?.id);
+    const names = (await store.listPublicStudents(first!.id)).map((student) => student.displayName).sort();
+    assert.deepEqual(names, ["Arjun", "Meher", "Noor", "Simran"]);
+    assert.equal(db.students.length, 4);
+
+    const postgres = createMemoryStore(emptyDb(), () => {}, "postgres");
+    assert.equal(await ensureDemoClass(postgres), null);
   });
 });
 

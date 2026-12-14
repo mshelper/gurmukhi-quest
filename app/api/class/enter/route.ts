@@ -13,6 +13,8 @@ import {
   readJson,
   sameOrigin,
 } from "@/lib/http";
+import { DEMO_CLASS_CODE, ensureDemoClass } from "@/lib/demo-class";
+import { isDemoMode } from "@/lib/env";
 import { cleanTz } from "@/lib/names";
 import { withStore } from "@/lib/store";
 
@@ -31,11 +33,16 @@ export async function POST(req: Request) {
   const jar = await cookies();
   const previous = jar.get(COOKIE_DEVICE)?.value;
 
+  const previewCode = isDemoMode() && code === DEMO_CLASS_CODE;
+
   const result = await withStore(async (store) => {
-    if (await limited(store, "code-ip", ip, 8, TEN_MINUTES)) return { error: LIMITED, status: 429 as const };
-    if (code && (await limited(store, "code", code, 12, TEN_MINUTES))) {
+    if (!previewCode && (await limited(store, "code-ip", ip, 8, TEN_MINUTES))) {
       return { error: LIMITED, status: 429 as const };
     }
+    if (!previewCode && code && (await limited(store, "code", code, 12, TEN_MINUTES))) {
+      return { error: LIMITED, status: 429 as const };
+    }
+    if (previewCode) await ensureDemoClass(store);
     const klass = code ? await store.findClassByCode(code) : null;
     if (!klass) {
       await markHit(store, "code-ip", ip);

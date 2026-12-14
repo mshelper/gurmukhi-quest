@@ -14,6 +14,8 @@ When `DATABASE_URL` is unset, including on the Vercel preview, data stays in sig
 
 A remembered device in demo mode still only sees the class stored in that browser.
 
+The code TEST is reserved in demo mode. Entering it creates a sample class in that browser, with no teacher account. The teacher login button "View demo dashboard" opens that class. TEST is not treated specially once `DATABASE_URL` is set, and its code cannot be regenerated in demo mode.
+
 ## Real mode
 
 When `DATABASE_URL` is set, `AUTH_SECRET` is required. Session and device tokens are 32 random bytes. The database stores an HMAC of the token, not the token. Cookies are `httpOnly`, `SameSite=Lax`, and `Secure` on HTTPS.

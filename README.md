@@ -8,7 +8,9 @@ Kids do not need email or a password. A teacher makes a class, shares a four let
 
 If `DATABASE_URL` is not set, the app runs in demo mode. That is enough for the Vercel preview to work before a database is connected.
 
-Demo mode keeps the whole class in signed cookies in **this browser**. The class code works in that same browser. It does not sync to a phone or another computer. A banner on the page says so.
+Demo mode keeps the whole class in signed cookies in **this browser**. A class you create does not sync to a phone or another computer. A banner on the page says so.
+
+The preview also has a built-in class code, `TEST`. It works on any browser while demo mode is on, with no teacher signup. Enter `TEST` to see four sample readers, or add your own name. On the teacher login screen, **View demo dashboard** opens that same class. Progress stays in the browser you are using. `TEST` is not special once `DATABASE_URL` is set.
 
 ## Real saving
 

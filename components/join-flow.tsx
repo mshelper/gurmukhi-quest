@@ -27,11 +27,13 @@ export function JoinFlow({
   className,
   roster,
   currentStudentId,
+  showPreviewCode = false,
 }: {
   enrolled: boolean;
   className: string | null;
   roster: RosterStudent[] | null;
   currentStudentId: string | null;
+  showPreviewCode?: boolean;
 }) {
   const router = useRouter();
   const [mode, setMode] = useState<"code" | "roster" | "name" | "look">(enrolled ? "roster" : "code");
@@ -121,6 +123,7 @@ export function JoinFlow({
         <h1>Enter your class code</h1>
         <p className="pa" lang="pa">ਆਪਣਾ ਕਲਾਸ ਕੋਡ ਪਾਓ</p>
         <p className="lede">Your teacher will give you four letters. This device remembers the class after that.</p>
+        {showPreviewCode ? <p className="fine" data-testid="preview-code">For a preview, the class code is TEST.</p> : null}
         <div className="code-boxes" aria-hidden="true">
           {Array.from({ length: 4 }, (_, index) => (
             <span key={index} className={code[index] ? "filled" : ""}>
